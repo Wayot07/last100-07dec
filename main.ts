@@ -5,7 +5,14 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
-  "I'd spend my last $100 on a second-hand graphics card, the last piece of the PC I've been saving two years for, because my last hundred should finish something \u2014 not start another dream.";
+  "I'd spend my last $100 on a second-hand graphics card, the last piece of the PC I've spent two years saving for, because my last hundred should finish something \u2014 not start another dream.";
+
+// Self-check the gate: entry must be 1-280 characters, not only whitespace.
+const chars = [...LINE].length;
+if (chars < 1 || chars > 280 || LINE.trim().length === 0) {
+  console.error(`entry is ${chars} characters, outside the 1-280 gate`);
+  process.exit(1);
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR;
 if (!outDir) {
